@@ -1662,7 +1662,7 @@ gboolean do_install_bundle(RaucInstallArgs *args, GError **error)
 	}
 
 	/* Allow overriding compatible check by hook */
-	if (bundle->manifest->hooks.install_check) {
+	if (bundle->manifest->hooks.install_check && !args->ignore_compatible) {
 		run_bundle_hook(bundle->manifest, bundle->mount_point, "install-check", &ierror);
 		if (ierror) {
 			res = FALSE;

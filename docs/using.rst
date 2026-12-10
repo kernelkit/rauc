@@ -378,6 +378,9 @@ This hook will be executed instead of the normal compatible check in order to
 allow performing a custom compatibility check based on compatible and/or version
 information.
 
+The hook is skipped, like the normal compatible check, when the installation
+is started with ``--ignore-compatible``.
+
 To indicate that a bundle should be rejected, the script must return with an
 exit code >= 10.
 
